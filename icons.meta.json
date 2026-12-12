@@ -33,6 +33,42 @@
       ]
     },
     {
+      "name": "alarm-check",
+      "category": "time",
+      "tags": [
+        "alarm",
+        "check",
+        "clock",
+        "wake",
+        "reminder",
+        "ring",
+        "time",
+        "tick",
+        "done",
+        "complete",
+        "success",
+        "ok",
+        "yes"
+      ]
+    },
+    {
+      "name": "alarm-minus",
+      "category": "time",
+      "tags": [
+        "alarm",
+        "minus",
+        "clock",
+        "wake",
+        "reminder",
+        "ring",
+        "time",
+        "remove",
+        "subtract",
+        "delete",
+        "less"
+      ]
+    },
+    {
       "name": "alarm-off",
       "category": "time",
       "tags": [
@@ -148,6 +184,18 @@
       ]
     },
     {
+      "name": "antenna",
+      "category": "connectivity",
+      "tags": [
+        "antenna",
+        "signal",
+        "broadcast",
+        "radio",
+        "transmitter",
+        "tower"
+      ]
+    },
+    {
       "name": "aperture",
       "category": "images",
       "tags": [
@@ -179,6 +227,22 @@
         "storage",
         "backup",
         "save"
+      ]
+    },
+    {
+      "name": "archive-arrow-down",
+      "category": "files",
+      "tags": [
+        "archive",
+        "arrow",
+        "down",
+        "box",
+        "storage",
+        "backup",
+        "save",
+        "direction",
+        "navigate",
+        "downward"
       ]
     },
     {
@@ -516,6 +580,19 @@
       ]
     },
     {
+      "name": "arrow-square-in",
+      "category": "arrows",
+      "tags": [
+        "arrow",
+        "square",
+        "in",
+        "direction",
+        "navigate",
+        "box",
+        "rectangle"
+      ]
+    },
+    {
       "name": "arrow-square-left",
       "category": "arrows",
       "tags": [
@@ -639,6 +716,21 @@
       ]
     },
     {
+      "name": "arrow-uturn-down",
+      "category": "arrows",
+      "tags": [
+        "arrow",
+        "uturn",
+        "down",
+        "direction",
+        "navigate",
+        "u-turn",
+        "return",
+        "back",
+        "downward"
+      ]
+    },
+    {
       "name": "arrow-uturn-left",
       "category": "arrows",
       "tags": [
@@ -666,6 +758,21 @@
         "return",
         "back",
         "redo"
+      ]
+    },
+    {
+      "name": "arrow-uturn-up",
+      "category": "arrows",
+      "tags": [
+        "arrow",
+        "uturn",
+        "up",
+        "direction",
+        "navigate",
+        "u-turn",
+        "return",
+        "back",
+        "upward"
       ]
     },
     {
@@ -844,6 +951,23 @@
       ]
     },
     {
+      "name": "bag-minus",
+      "category": "commerce",
+      "tags": [
+        "bag",
+        "minus",
+        "shopping",
+        "purchase",
+        "buy",
+        "store",
+        "tote",
+        "remove",
+        "subtract",
+        "delete",
+        "less"
+      ]
+    },
+    {
       "name": "bag-plus",
       "category": "commerce",
       "tags": [
@@ -858,6 +982,25 @@
         "new",
         "create",
         "more"
+      ]
+    },
+    {
+      "name": "bag-x",
+      "category": "commerce",
+      "tags": [
+        "bag",
+        "x",
+        "shopping",
+        "purchase",
+        "buy",
+        "store",
+        "tote",
+        "close",
+        "cancel",
+        "remove",
+        "delete",
+        "clear",
+        "no"
       ]
     },
     {
@@ -1170,6 +1313,18 @@
       ]
     },
     {
+      "name": "bicycle",
+      "category": "location",
+      "tags": [
+        "bicycle",
+        "bike",
+        "cycle",
+        "cycling",
+        "ride",
+        "transport"
+      ]
+    },
+    {
       "name": "binoculars",
       "category": "search",
       "tags": [
@@ -1343,6 +1498,22 @@
       ]
     },
     {
+      "name": "brackets-angle",
+      "category": "development",
+      "tags": [
+        "brackets",
+        "angle",
+        "code",
+        "braces",
+        "programming",
+        "developer",
+        "degree",
+        "geometry",
+        "corner",
+        "math"
+      ]
+    },
+    {
       "name": "brackets-curly",
       "category": "development",
       "tags": [
@@ -1353,6 +1524,18 @@
         "programming",
         "developer",
         "brace"
+      ]
+    },
+    {
+      "name": "brackets-round",
+      "category": "development",
+      "tags": [
+        "brackets",
+        "round",
+        "code",
+        "braces",
+        "programming",
+        "developer"
       ]
     },
     {
@@ -1454,6 +1637,18 @@
         "city",
         "skyline",
         "architecture"
+      ]
+    },
+    {
+      "name": "bus",
+      "category": "location",
+      "tags": [
+        "bus",
+        "vehicle",
+        "transit",
+        "public-transport",
+        "travel",
+        "transport"
       ]
     },
     {
@@ -1856,6 +2051,24 @@
         "statistics",
         "data",
         "report"
+      ]
+    },
+    {
+      "name": "chart-gantt",
+      "category": "charts",
+      "tags": [
+        "chart",
+        "gantt",
+        "graph",
+        "analytics",
+        "statistics",
+        "data",
+        "report",
+        "timeline",
+        "schedule",
+        "project",
+        "roadmap",
+        "tasks"
       ]
     },
     {
@@ -2941,6 +3154,22 @@
       ]
     },
     {
+      "name": "copy-check",
+      "category": "actions",
+      "tags": [
+        "copy",
+        "check",
+        "duplicate",
+        "clone",
+        "tick",
+        "done",
+        "complete",
+        "success",
+        "ok",
+        "yes"
+      ]
+    },
+    {
       "name": "cpu",
       "category": "system",
       "tags": [
@@ -3257,6 +3486,23 @@
       ]
     },
     {
+      "name": "cursor-text",
+      "category": "system",
+      "tags": [
+        "cursor",
+        "text",
+        "pointer",
+        "mouse",
+        "select",
+        "click",
+        "arrow",
+        "type",
+        "font",
+        "typography",
+        "content"
+      ]
+    },
+    {
       "name": "cylinder",
       "category": "shapes",
       "tags": [
@@ -3332,6 +3578,32 @@
       ]
     },
     {
+      "name": "distribute-horizontal",
+      "category": "layout",
+      "tags": [
+        "distribute",
+        "horizontal",
+        "spacing",
+        "arrange",
+        "space",
+        "even",
+        "x"
+      ]
+    },
+    {
+      "name": "distribute-vertical",
+      "category": "layout",
+      "tags": [
+        "distribute",
+        "vertical",
+        "spacing",
+        "arrange",
+        "space",
+        "even",
+        "y"
+      ]
+    },
+    {
       "name": "divide",
       "category": "actions",
       "tags": [
@@ -3340,6 +3612,30 @@
         "math",
         "operator",
         "calculate"
+      ]
+    },
+    {
+      "name": "door",
+      "category": "buildings",
+      "tags": [
+        "door",
+        "entrance",
+        "exit",
+        "entry",
+        "room"
+      ]
+    },
+    {
+      "name": "door-open",
+      "category": "buildings",
+      "tags": [
+        "door",
+        "open",
+        "entrance",
+        "exit",
+        "entry",
+        "room",
+        "opened"
       ]
     },
     {
@@ -3364,6 +3660,17 @@
         "humidity",
         "rain",
         "ink"
+      ]
+    },
+    {
+      "name": "eject",
+      "category": "media",
+      "tags": [
+        "eject",
+        "remove",
+        "unmount",
+        "disc",
+        "media"
       ]
     },
     {
@@ -3405,6 +3712,25 @@
       ]
     },
     {
+      "name": "envelope-check",
+      "category": "communication",
+      "tags": [
+        "envelope",
+        "check",
+        "mail",
+        "email",
+        "message",
+        "letter",
+        "contact",
+        "tick",
+        "done",
+        "complete",
+        "success",
+        "ok",
+        "yes"
+      ]
+    },
+    {
       "name": "envelope-open",
       "category": "communication",
       "tags": [
@@ -3416,6 +3742,23 @@
         "letter",
         "contact",
         "opened"
+      ]
+    },
+    {
+      "name": "envelope-plus",
+      "category": "communication",
+      "tags": [
+        "envelope",
+        "plus",
+        "mail",
+        "email",
+        "message",
+        "letter",
+        "contact",
+        "add",
+        "new",
+        "create",
+        "more"
       ]
     },
     {
@@ -3871,6 +4214,20 @@
       ]
     },
     {
+      "name": "first-aid",
+      "category": "general",
+      "tags": [
+        "first",
+        "aid",
+        "medical",
+        "health",
+        "kit",
+        "emergency",
+        "medicine",
+        "hospital"
+      ]
+    },
+    {
       "name": "flag",
       "category": "general",
       "tags": [
@@ -4084,6 +4441,17 @@
         "delete",
         "clear",
         "no"
+      ]
+    },
+    {
+      "name": "folders",
+      "category": "files",
+      "tags": [
+        "folders",
+        "folder",
+        "directory",
+        "files",
+        "collection"
       ]
     },
     {
@@ -5342,6 +5710,18 @@
       ]
     },
     {
+      "name": "microscope",
+      "category": "education",
+      "tags": [
+        "microscope",
+        "science",
+        "lab",
+        "laboratory",
+        "research",
+        "biology"
+      ]
+    },
+    {
       "name": "minus",
       "category": "actions",
       "tags": [
@@ -5529,6 +5909,23 @@
         "success",
         "ok",
         "yes"
+      ]
+    },
+    {
+      "name": "package-plus",
+      "category": "commerce",
+      "tags": [
+        "package",
+        "plus",
+        "box",
+        "parcel",
+        "delivery",
+        "shipping",
+        "product",
+        "add",
+        "new",
+        "create",
+        "more"
       ]
     },
     {
@@ -5899,6 +6296,18 @@
       ]
     },
     {
+      "name": "phone-call",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "call",
+        "telephone",
+        "contact",
+        "handset",
+        "dial"
+      ]
+    },
+    {
       "name": "phone-off",
       "category": "communication",
       "tags": [
@@ -5940,6 +6349,19 @@
         "money",
         "budget",
         "finance"
+      ]
+    },
+    {
+      "name": "pill",
+      "category": "general",
+      "tags": [
+        "pill",
+        "medicine",
+        "medication",
+        "drug",
+        "capsule",
+        "pharmacy",
+        "health"
       ]
     },
     {
@@ -6618,6 +7040,17 @@
       ]
     },
     {
+      "name": "screwdriver",
+      "category": "settings",
+      "tags": [
+        "screwdriver",
+        "tool",
+        "repair",
+        "fix",
+        "build"
+      ]
+    },
+    {
       "name": "search",
       "category": "search",
       "tags": [
@@ -6709,6 +7142,23 @@
         "delete",
         "clear",
         "no"
+      ]
+    },
+    {
+      "name": "security-camera",
+      "category": "security",
+      "tags": [
+        "security",
+        "camera",
+        "photo",
+        "picture",
+        "capture",
+        "snapshot",
+        "lens",
+        "cctv",
+        "surveillance",
+        "monitoring",
+        "video"
       ]
     },
     {
@@ -6867,6 +7317,19 @@
       ]
     },
     {
+      "name": "ship",
+      "category": "location",
+      "tags": [
+        "ship",
+        "boat",
+        "vessel",
+        "cargo",
+        "freight",
+        "maritime",
+        "transport"
+      ]
+    },
+    {
       "name": "shuffle",
       "category": "media",
       "tags": [
@@ -6912,6 +7375,63 @@
       ]
     },
     {
+      "name": "signal-high",
+      "category": "connectivity",
+      "tags": [
+        "signal",
+        "high",
+        "strength",
+        "reception",
+        "bars",
+        "cellular",
+        "network",
+        "strong"
+      ]
+    },
+    {
+      "name": "signal-low",
+      "category": "connectivity",
+      "tags": [
+        "signal",
+        "low",
+        "strength",
+        "reception",
+        "bars",
+        "cellular",
+        "network",
+        "weak"
+      ]
+    },
+    {
+      "name": "signal-medium",
+      "category": "connectivity",
+      "tags": [
+        "signal",
+        "medium",
+        "strength",
+        "reception",
+        "bars",
+        "cellular",
+        "network"
+      ]
+    },
+    {
+      "name": "signal-zero",
+      "category": "connectivity",
+      "tags": [
+        "signal",
+        "zero",
+        "strength",
+        "reception",
+        "bars",
+        "cellular",
+        "network",
+        "none",
+        "empty",
+        "offline"
+      ]
+    },
+    {
       "name": "signature",
       "category": "actions",
       "tags": [
@@ -6932,6 +7452,31 @@
         "guide",
         "wayfinding",
         "sign"
+      ]
+    },
+    {
+      "name": "sim-card",
+      "category": "connectivity",
+      "tags": [
+        "sim",
+        "card",
+        "mobile",
+        "cellular",
+        "phone",
+        "carrier",
+        "chip"
+      ]
+    },
+    {
+      "name": "siren",
+      "category": "notifications",
+      "tags": [
+        "siren",
+        "alarm",
+        "emergency",
+        "alert",
+        "police",
+        "warning"
       ]
     },
     {
@@ -7031,6 +7576,39 @@
       ]
     },
     {
+      "name": "smiley-meh",
+      "category": "communication",
+      "tags": [
+        "smiley",
+        "meh",
+        "smile",
+        "emoji",
+        "happy",
+        "face",
+        "reaction",
+        "emoticon",
+        "neutral",
+        "indifferent"
+      ]
+    },
+    {
+      "name": "smiley-sad",
+      "category": "communication",
+      "tags": [
+        "smiley",
+        "sad",
+        "smile",
+        "emoji",
+        "happy",
+        "face",
+        "reaction",
+        "emoticon",
+        "unhappy",
+        "frown",
+        "upset"
+      ]
+    },
+    {
       "name": "snowflake",
       "category": "weather",
       "tags": [
@@ -7084,6 +7662,31 @@
       ]
     },
     {
+      "name": "sparkles",
+      "category": "general",
+      "tags": [
+        "sparkles",
+        "ai",
+        "magic",
+        "shine",
+        "spark",
+        "stars",
+        "new"
+      ]
+    },
+    {
+      "name": "speaker",
+      "category": "media",
+      "tags": [
+        "speaker",
+        "audio",
+        "sound",
+        "music",
+        "loudspeaker",
+        "hifi"
+      ]
+    },
+    {
       "name": "spinner",
       "category": "status",
       "tags": [
@@ -7094,6 +7697,19 @@
         "busy",
         "wait",
         "pending"
+      ]
+    },
+    {
+      "name": "sprout",
+      "category": "general",
+      "tags": [
+        "sprout",
+        "plant",
+        "grow",
+        "growth",
+        "seedling",
+        "nature",
+        "eco"
       ]
     },
     {
@@ -7183,6 +7799,18 @@
         "player",
         "next",
         "next-frame"
+      ]
+    },
+    {
+      "name": "stethoscope",
+      "category": "general",
+      "tags": [
+        "stethoscope",
+        "doctor",
+        "medical",
+        "health",
+        "diagnosis",
+        "checkup"
       ]
     },
     {
@@ -7487,6 +8115,42 @@
         "strong",
         "weight",
         "format"
+      ]
+    },
+    {
+      "name": "text-h1",
+      "category": "text",
+      "tags": [
+        "text",
+        "h1",
+        "type",
+        "font",
+        "typography",
+        "content"
+      ]
+    },
+    {
+      "name": "text-h2",
+      "category": "text",
+      "tags": [
+        "text",
+        "h2",
+        "type",
+        "font",
+        "typography",
+        "content"
+      ]
+    },
+    {
+      "name": "text-h3",
+      "category": "text",
+      "tags": [
+        "text",
+        "h3",
+        "type",
+        "font",
+        "typography",
+        "content"
       ]
     },
     {
@@ -7821,6 +8485,19 @@
       ]
     },
     {
+      "name": "train",
+      "category": "location",
+      "tags": [
+        "train",
+        "railway",
+        "rail",
+        "transit",
+        "metro",
+        "travel",
+        "transport"
+      ]
+    },
+    {
       "name": "translate",
       "category": "text",
       "tags": [
@@ -8122,6 +8799,24 @@
       ]
     },
     {
+      "name": "user-pencil",
+      "category": "users",
+      "tags": [
+        "user",
+        "pencil",
+        "person",
+        "account",
+        "profile",
+        "avatar",
+        "member",
+        "edit",
+        "write",
+        "draw",
+        "compose",
+        "pen"
+      ]
+    },
+    {
       "name": "user-plus",
       "category": "users",
       "tags": [
@@ -8206,6 +8901,20 @@
         "team",
         "members",
         "community"
+      ]
+    },
+    {
+      "name": "utensils",
+      "category": "general",
+      "tags": [
+        "utensils",
+        "food",
+        "restaurant",
+        "dining",
+        "fork",
+        "knife",
+        "eat",
+        "meal"
       ]
     },
     {
@@ -8422,6 +9131,18 @@
       ]
     },
     {
+      "name": "webcam",
+      "category": "system",
+      "tags": [
+        "webcam",
+        "camera",
+        "video-call",
+        "meeting",
+        "video",
+        "stream"
+      ]
+    },
+    {
       "name": "webhook",
       "category": "development",
       "tags": [
@@ -8446,6 +9167,33 @@
       ]
     },
     {
+      "name": "wifi-low",
+      "category": "connectivity",
+      "tags": [
+        "wifi",
+        "low",
+        "wireless",
+        "internet",
+        "network",
+        "signal",
+        "connection",
+        "weak"
+      ]
+    },
+    {
+      "name": "wifi-medium",
+      "category": "connectivity",
+      "tags": [
+        "wifi",
+        "medium",
+        "wireless",
+        "internet",
+        "network",
+        "signal",
+        "connection"
+      ]
+    },
+    {
       "name": "wifi-off",
       "category": "connectivity",
       "tags": [
@@ -8461,6 +9209,22 @@
         "offline",
         "disconnected",
         "no-internet"
+      ]
+    },
+    {
+      "name": "wifi-zero",
+      "category": "connectivity",
+      "tags": [
+        "wifi",
+        "zero",
+        "wireless",
+        "internet",
+        "network",
+        "signal",
+        "connection",
+        "none",
+        "empty",
+        "offline"
       ]
     },
     {
