@@ -58,7 +58,10 @@
   "overrides": {
     "minimatch": "^10.2.4",
     "@xmldom/xmldom": "^0.9.9",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "ttf2woff2": {
+      "node-gyp": "^13.2.0"
+    }
   },
   "allowScripts": {
     "@parcel/watcher@2.5.1": true,
