@@ -56,11 +56,17 @@
     "node": ">=20.0.0"
   },
   "overrides": {
-    "minimatch": "^10.2.4",
+    "minimatch": "^11.0.12",
+    "glob": "^15.0.3",
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
     "@xmldom/xmldom": "^0.9.9",
     "esbuild": "^0.28.2",
     "ttf2woff2": {
       "node-gyp": "^13.2.0"
+    },
+    "react-native-svg": {
+      "css-select": "^7.0.0"
     }
   },
   "allowScripts": {
