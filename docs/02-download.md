@@ -73,9 +73,9 @@ npm install @uiuxicons/core
 Because it is on npm, everything is also available from a CDN without any build tools:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.8/font/uiuxicons.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.9/font/uiuxicons.css" />
 
-<img src="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.8/svg/line-regular/gear.svg" width="24" height="24" alt="" />
+<img src="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.9/svg/line-regular/gear.svg" width="24" height="24" alt="" />
 ```
 
 The range in these URLs is the current minor, which takes fixes but no breaking release. Pin an exact version (e.g. <code>@0.4.0</code>) in production.

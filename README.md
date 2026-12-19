@@ -91,7 +91,7 @@ import meta from "@uiuxicons/core/uiuxicons.json";
 Or straight from a CDN without any build tools:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.8/font/uiuxicons.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.9/font/uiuxicons.css" />
 <span class="uiux-icon uiux-icon-gear" aria-hidden="true"></span>
 ```
 

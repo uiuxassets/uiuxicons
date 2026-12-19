@@ -37,7 +37,7 @@ No build tools required. Web font via [jsDelivr](https://www.jsdelivr.com):
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.8/font/uiuxicons.css"
+  href="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.9/font/uiuxicons.css"
 />
 
 <span class="uiux-icon uiux-icon-gear" aria-hidden="true"></span>
@@ -47,7 +47,7 @@ Or reference a raw SVG directly:
 
 ```html
 <img
-  src="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.8/svg/line-regular/gear.svg"
+  src="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.9/svg/line-regular/gear.svg"
   width="24"
   height="24"
   alt=""
@@ -55,7 +55,7 @@ Or reference a raw SVG directly:
 ```
 
 The same paths work on [unpkg](https://unpkg.com):
-`https://unpkg.com/@uiuxicons/core@0.8/svg/line-regular/gear.svg`.
+`https://unpkg.com/@uiuxicons/core@0.9/svg/line-regular/gear.svg`.
 
 The range in these URLs is the current minor, which takes fixes but no breaking
 release. Pin an exact version (e.g. `@0.4.0`) in production for full
