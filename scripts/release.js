@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Release helper: bumps the root and all package versions in lockstep,
- * records a changelog entry, commits, and creates the version tag.
+ * Release helper: bumps the root and all package versions in lockstep, pins
+ * the docs' CDN URLs to the new minor, records a changelog entry, commits,
+ * and creates the version tag.
  *
  * Usage: npm run release -- patch|minor|major
  *
@@ -15,6 +16,7 @@ import { dirname, join } from 'path';
 import { existsSync } from 'fs';
 import { readFile, writeFile, appendFile } from 'fs/promises';
 import { execSync, execFileSync } from 'child_process';
+import { CDN_DOCS, cdnRange, pinCdnUrls } from './cdn-pins.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -100,6 +102,11 @@ async function release() {
   }
   // Keep the lockfile's workspace versions in sync
   execSync('npm install --package-lock-only', { cwd: ROOT, stdio: 'pipe' });
+
+  for (const file of CDN_DOCS) {
+    const path = join(ROOT, file);
+    await writeFile(path, pinCdnUrls(await readFile(path, 'utf8'), cdnRange(next)));
+  }
 
   const today = new Date().toISOString().slice(0, 10);
   const entryFile = join(ROOT, 'changelog', `${today}.txt`);

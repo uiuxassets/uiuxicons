@@ -105,7 +105,7 @@ describe.skipIf(!hasDist)('site output', () => {
     const match = html.match(/bundles: (\{[^}]*\})/);
     expect(match, 'index.html should pass bundle URLs to uiuxInitIconTiles').not.toBeNull();
     const bundles = JSON.parse(match[1]);
-    const variants = meta.styles.flatMap((s) => meta.weights.map((w) => `${s}-${w}`));
+    const variants = meta.variants.flatMap((v) => meta.weights.map((w) => `${v}-${w}`));
     expect(Object.keys(bundles).sort()).toEqual([...variants].sort());
     for (const variant of variants) {
       expect(bundles[variant]).toMatch(new RegExp(`^/bundles/${variant}\\.[a-f0-9]{10}\\.json$`));

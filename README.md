@@ -2,9 +2,9 @@
 
 A clean, consistent icon library for modern interfaces.
 
-**3 styles** × **3 weights** = 9 variants per icon.
+**3 variants** × **3 weights** = 9 combinations per icon.
 
-| Style | Weights |
+| Variant | Weights |
 |-------|---------|
 | Line | Light, Regular, Bold |
 | Duotone | Light, Regular, Bold |
@@ -41,7 +41,7 @@ Site styles: [`styles/index.css`](styles/index.css) (Tailwind) compiles to a con
 
 ## Adding Icons
 
-1. Export SVGs from Figma to `exports/{style}/{weight}/`
+1. Export SVGs from Figma to `exports/{variant}/{weight}/`
 2. Run `npm run sync` - generates metadata for new icons, including an inferred category and enriched search tags (synonyms) via `scripts/categories.js`
 3. Review `icons.meta.json`; any `category`/`tags` you set there override the generated values and are never overwritten
 4. Run `npm run build`
@@ -91,8 +91,8 @@ import meta from "@uiuxicons/core/uiuxicons.json";
 Or straight from a CDN without any build tools:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0/font/uiuxicons.css" />
-<span class="uiuxicon uiux-line uiux-regular uiux-gear" aria-hidden="true"></span>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uiuxicons/core@0.8/font/uiuxicons.css" />
+<span class="uiux-icon uiux-icon-gear" aria-hidden="true"></span>
 ```
 
 See [packages/core/README.md](packages/core/README.md) for full documentation.
@@ -140,12 +140,12 @@ import { Button } from "@/components/ui/button";
 
 ### Duotone Accent
 
-The accent layer uses 25% opacity of the current color by default. Override via CSS variable:
+The accent layer is filled at 25% opacity with `--uiux-color-icon-accent`, or with the current color while that isn't set:
 
 ```tsx
 <IconGear
   variant="duotone"
-  className="text-foreground [--uiux-accent:theme(colors.primary)]"
+  className="text-foreground [--uiux-color-icon-accent:theme(colors.primary)]"
 />
 ```
 
@@ -214,9 +214,8 @@ Icons use `currentColor` - set color via CSS:
 ### Duotone Accent (CSS)
 
 ```css
-.icon {
-  color: #000;
-  --uiux-accent: #8A38F5;
+:root {
+  --uiux-color-icon-accent: #8a38f5;
 }
 ```
 

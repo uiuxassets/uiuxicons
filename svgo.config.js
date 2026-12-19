@@ -19,11 +19,11 @@ export function transformToCurrentColor(svg, variant) {
     // SVGO 4+ may lowercase hex; match accent color case-insensitively
     svg = svg.replace(
       /fill="#8a38f5"\s*fill-opacity="[^"]*"/gi,
-      'fill="var(--uiux-accent, currentColor)" fill-opacity="0.25"'
+      'fill="var(--uiux-color-icon-accent, currentColor)" fill-opacity="0.25"'
     );
     svg = svg.replace(
       /fill-opacity="[^"]*"\s*fill="#8a38f5"/gi,
-      'fill="var(--uiux-accent, currentColor)" fill-opacity="0.25"'
+      'fill="var(--uiux-color-icon-accent, currentColor)" fill-opacity="0.25"'
     );
   }
 

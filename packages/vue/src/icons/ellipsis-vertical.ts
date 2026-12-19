@@ -8,9 +8,9 @@ export const IconEllipsisVertical = /*#__PURE__*/ createIcon("ellipsis-vertical"
       bold: `<path fill="currentColor" d="M10 20a2 2 0 1 1 4 0 2 2 0 0 1-4 0m0-8a2 2 0 1 1 4 0 2 2 0 0 1-4 0m0-8a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>`,
     },
     duotone: {
-      light: `<path fill="var(--uiux-accent, currentColor)" fill-opacity="0.25" d="M10 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2z"/><path fill="currentColor" d="M10.5 20a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0m0-8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0m0-8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0"/>`,
-      regular: `<path fill="var(--uiux-accent, currentColor)" fill-opacity="0.25" d="M10 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2z"/><path fill="currentColor" d="M10.25 20a1.75 1.75 0 1 1 3.5 0 1.75 1.75 0 0 1-3.5 0m0-8a1.75 1.75 0 1 1 3.5 0 1.75 1.75 0 0 1-3.5 0m0-8a1.75 1.75 0 1 1 3.5 0 1.75 1.75 0 0 1-3.5 0"/>`,
-      bold: `<path fill="var(--uiux-accent, currentColor)" fill-opacity="0.25" d="M10 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2z"/><path fill="currentColor" d="M10 20a2 2 0 1 1 4 0 2 2 0 0 1-4 0m0-8a2 2 0 1 1 4 0 2 2 0 0 1-4 0m0-8a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>`,
+      light: `<path fill="var(--uiux-color-icon-accent, currentColor)" fill-opacity="0.25" d="M10 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2z"/><path fill="currentColor" d="M10.5 20a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0m0-8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0m0-8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0"/>`,
+      regular: `<path fill="var(--uiux-color-icon-accent, currentColor)" fill-opacity="0.25" d="M10 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2z"/><path fill="currentColor" d="M10.25 20a1.75 1.75 0 1 1 3.5 0 1.75 1.75 0 0 1-3.5 0m0-8a1.75 1.75 0 1 1 3.5 0 1.75 1.75 0 0 1-3.5 0m0-8a1.75 1.75 0 1 1 3.5 0 1.75 1.75 0 0 1-3.5 0"/>`,
+      bold: `<path fill="var(--uiux-color-icon-accent, currentColor)" fill-opacity="0.25" d="M10 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2z"/><path fill="currentColor" d="M10 20a2 2 0 1 1 4 0 2 2 0 0 1-4 0m0-8a2 2 0 1 1 4 0 2 2 0 0 1-4 0m0-8a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>`,
     },
     solid: {
       light: `<path fill="currentColor" fill-rule="evenodd" d="M2.5 5A2.5 2.5 0 0 1 5 2.5h14A2.5 2.5 0 0 1 21.5 5v14a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 19zm8 12.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0m0-5.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0m0-5.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0" clip-rule="evenodd"/>`,

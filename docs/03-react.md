@@ -106,16 +106,24 @@ Providers can be nested; the inner provider's values take priority and any unset
 
 ### Duotone (React)
 
-Duotone icons use an accent layer at 25% opacity. Override with `--uiux-accent`:
+Duotone icons have an accent layer at 25% opacity, filled with `--uiux-color-icon-accent`, or with the current color while that isn't set. Set it for the whole page:
+
+```css
+:root {
+  --uiux-color-icon-accent: #8a38f5;
+}
+```
+
+Or on a parent or the icon itself:
 
 ```tsx
 <IconGear
   variant="duotone"
-  className="text-foreground [--uiux-accent:theme(colors.primary)]"
+  className="text-foreground [--uiux-color-icon-accent:theme(colors.primary)]"
 />
 ```
 
-Plain CSS: set `color` and `--uiux-accent` on a parent or the icon.
+With UI/UX Engine, `--uiux-color-icon-accent` is a theme token, so the accent follows the theme.
 
 ### Accessibility
 

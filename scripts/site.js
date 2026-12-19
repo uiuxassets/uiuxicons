@@ -28,7 +28,7 @@ import { generate404Page } from './site/pages/not-found.js';
 import { generateOgImages } from './og-images.js';
 
 /**
- * One content-hashed JSON file per style-weight ({ name: svg }) so the
+ * One content-hashed JSON file per variant-weight ({ name: svg }) so the
  * homepage grid swaps variants with a single request instead of one per tile.
  * Kept out of dist/uiuxicons/, which holds only per-variant SVG folders.
  * Returns { 'line-regular': '/bundles/line-regular.<hash>.json', ... }.
@@ -37,21 +37,21 @@ async function writeVariantBundles(meta, icons) {
   const dir = join(DIST, 'bundles');
   await mkdir(dir, { recursive: true });
   const urls = {};
-  for (const style of meta.styles) {
+  for (const variant of meta.variants) {
     for (const weight of meta.weights) {
-      const variant = `${style}-${weight}`;
+      const combination = `${variant}-${weight}`;
       const map = {};
       for (const icon of icons) {
-        if (icon.svgs[variant]) map[icon.name] = icon.svgs[variant];
+        if (icon.svgs[combination]) map[icon.name] = icon.svgs[combination];
       }
       const json = JSON.stringify(map);
       const hash = createHash('sha256').update(json).digest('hex').slice(0, 10);
-      const file = `${variant}.${hash}.json`;
+      const file = `${combination}.${hash}.json`;
       await writeFile(join(dir, file), json);
-      urls[variant] = `/bundles/${file}`;
+      urls[combination] = `/bundles/${file}`;
     }
   }
-  console.log(`  Generated ${Object.keys(urls).length} variant bundles (bundles/{variant}.{hash}.json)`);
+  console.log(`  Generated ${Object.keys(urls).length} variant bundles (bundles/{variant}-{weight}.{hash}.json)`);
   return urls;
 }
 
@@ -70,14 +70,14 @@ async function generateSite({ cssFile } = {}) {
   }
   setSiteVersion(meta.version);
   
-  // Load all SVGs for all style-weight combinations
+  // Load all SVGs for all variant-weight combinations
   const icons = [];
   for (const icon of meta.icons) {
     const svgs = {};
-    for (const style of meta.styles) {
+    for (const variant of meta.variants) {
       for (const weight of meta.weights) {
-        const key = `${style}-${weight}`;
-        svgs[key] = await loadSvg(style, weight, icon.name);
+        const key = `${variant}-${weight}`;
+        svgs[key] = await loadSvg(variant, weight, icon.name);
       }
     }
     icons.push({ ...icon, svgs });

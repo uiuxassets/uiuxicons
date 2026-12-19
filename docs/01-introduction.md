@@ -2,11 +2,11 @@
 title: Introduction
 ---
 
-UI/UX Icons is a clean, consistent icon library for modern interfaces. Every icon comes in **3 styles** and **3 weights**, giving you **9 variants** per icon.
+UI/UX Icons is a clean, consistent icon library for modern interfaces. Every icon comes in **3 variants** and **3 weights**, giving you **9 combinations** per icon.
 
 <div class="grid grid-cols-3 gap-3 text-sm mb-4">
   <div class="p-4 bg-secondary rounded-md">
-    <span class="text-fg font-medium !mb-0">Styles</span>
+    <span class="text-fg font-medium !mb-0">Variants</span>
     <p class="text-fg-muted">Line, Duotone, Solid</p>
   </div>
   <div class="p-4 bg-secondary rounded-md">

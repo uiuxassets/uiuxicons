@@ -24,7 +24,7 @@ For anything larger than a small fix, open an issue first so we can agree on the
 
 ## Adding icons (maintainers)
 
-1. Add SVGs to all 9 variant folders under `exports/{style}/{weight}/` (line, duotone, solid x light, regular, bold). Icons are 24x24 with `currentColor` - see the [README specs](README.md#specs).
+1. Add SVGs to all 9 folders under `exports/{variant}/{weight}/` (line, duotone, solid x light, regular, bold). Icons are 24x24 with `currentColor` - see the [README specs](README.md#specs).
 2. Run `npm run sync` to update metadata, then review the generated entries in `icons.meta.json`. New icons get an inferred `category` and enriched search `tags` automatically - see [Search tags](#search-tags) below.
 3. Run `npm run build` - this assigns codepoints for new icons and regenerates the React/React Native/Vue package sources.
 4. Run `npm test` - this typechecks both packages and validates icon-set integrity (all 9 folders must contain identical icon sets). Run it after the build, since the integrity check only passes once `npm run build` has assigned codepoints.

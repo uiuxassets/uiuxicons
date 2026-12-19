@@ -2,7 +2,7 @@
 
 React Native components for [UI/UX Icons](https://uiuxicons.com) - a clean, consistent icon library for modern interfaces.
 
-**3 styles** (line, duotone, solid) × **3 weights** (light, regular, bold) = 9 variants per icon.
+**3 variants** (line, duotone, solid) × **3 weights** (light, regular, bold) = 9 combinations per icon.
 
 ## Installation
 

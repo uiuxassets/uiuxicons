@@ -37,7 +37,7 @@ export async function generateChangelog(totalIcons, shared) {
 
   const changelogTitle = 'Changelog - UI/UX Icons';
   const changelogDescription =
-    'Release history and updates for UI/UX Icons - new icons, styles, and fixes.';
+    'Release history and updates for UI/UX Icons - new icons, variants, and fixes.';
 
   const html = layoutSitePage({
     headOptions: {

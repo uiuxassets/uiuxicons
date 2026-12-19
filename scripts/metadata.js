@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join } from 'path';
-import { STYLES, WEIGHTS } from './optimize.js';
+import { VARIANTS, WEIGHTS } from './optimize.js';
 import { inferCategory, enrichTags, isValidMetaCategory } from './categories.js';
 import { parseExportSvgFilename } from './icon-names.js';
 import { assertValidMetaIcons } from './meta-validation.js';
@@ -66,20 +66,20 @@ export async function generateMetadata(rootDir, distDir, iconNames, version = '0
     console.log(`  Run 'npm run sync' to add them\n`);
   }
   
-  // Generate all variant combinations
-  const allVariants = [];
-  for (const style of STYLES) {
-    for (const weight of WEIGHTS) {
-      allVariants.push(`${style}-${weight}`);
-    }
+  // Every icon ships every variant in every weight, so readers combine `variants` and `weights`.
+  const combinations = VARIANTS.flatMap((variant) => WEIGHTS.map((weight) => `${variant}-${weight}`));
+  const incomplete = iconNames.flatMap((stem) =>
+    combinations
+      .filter((combination) => !existsSync(join(distDir, 'uiuxicons', combination, `${stem}.svg`)))
+      .map((combination) => `${stem} (${combination})`),
+  );
+  if (incomplete.length > 0) {
+    throw new Error(`Icons without one of their files: ${incomplete.join(', ')}`);
   }
   
   const icons = iconNames.map((stem) => {
     const custom = customForStem(customMeta, stem);
     const { logicalName } = parseExportSvgFilename(`${stem}.svg`);
-    const variants = allVariants.filter((v) =>
-      existsSync(join(distDir, 'uiuxicons', v, `${stem}.svg`)),
-    );
     let category = inferCategory(logicalName);
     if (custom.category) {
       if (isValidMetaCategory(custom.category)) {
@@ -93,7 +93,6 @@ export async function generateMetadata(rootDir, distDir, iconNames, version = '0
       name: stem,
       category,
       tags: tagsForIcon(custom, logicalName),
-      variants,
     };
   }).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -103,7 +102,7 @@ export async function generateMetadata(rootDir, distDir, iconNames, version = '0
     name: 'UI/UX Icons',
     version,
     total: icons.length,
-    styles: STYLES,
+    variants: VARIANTS,
     weights: WEIGHTS,
     categories,
     icons

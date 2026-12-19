@@ -2,7 +2,7 @@
 
 Vue components for [UI/UX Icons](https://uiuxicons.com) - a clean, consistent icon library for modern interfaces.
 
-**3 styles** (line, duotone, solid) × **3 weights** (light, regular, bold) = 9 variants per icon.
+**3 variants** (line, duotone, solid) × **3 weights** (light, regular, bold) = 9 combinations per icon.
 
 ## Installation
 
@@ -40,14 +40,14 @@ All standard SVG attributes are also accepted.
 
 ## Duotone Accent
 
-The accent layer uses 25% opacity of the current color by default. Override with the `--uiux-accent` CSS variable:
+The accent layer is filled at 25% opacity with the `--uiux-color-icon-accent` CSS variable, or with the current color while that isn't set:
 
 ```vue
 <template>
   <IconGear
     variant="duotone"
     class="text-foreground"
-    style="--uiux-accent: var(--color-primary)"
+    style="--uiux-color-icon-accent: var(--color-primary)"
   />
 </template>
 ```

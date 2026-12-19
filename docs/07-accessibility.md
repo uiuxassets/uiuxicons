@@ -88,7 +88,7 @@ When using the icon font, add `aria-hidden="true"` manually since font glyphs ar
 
 ```html
 <button>
-  <span class="uiuxicon uiux-line uiux-regular uiux-gear" aria-hidden="true"></span>
+  <span class="uiux-icon uiux-icon-gear" aria-hidden="true"></span>
   Settings
 </button>
 ```

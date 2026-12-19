@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { STYLES, WEIGHTS } from './optimize.js';
+import { VARIANTS, WEIGHTS } from './optimize.js';
 import { assertSafeIconName } from './icon-names.js';
 import { assertSvgSafe, assertAllowedSvgElements } from './svg-safety.js';
 
@@ -14,7 +14,7 @@ const DIST = join(ROOT, 'dist');
 const RN_SRC = join(ROOT, 'packages', 'react-native', 'src');
 const ICONS_DIR = join(RN_SRC, 'icons');
 
-const ACCENT_FILL = 'var(--uiux-accent, currentColor)';
+const ACCENT_FILL = 'var(--uiux-color-icon-accent, currentColor)';
 
 const ALLOWED_ATTRS = new Set([
   'fill', 'fill-opacity', 'fill-rule',
@@ -99,33 +99,33 @@ function convertToNativeJsx(inner, label, used) {
   });
 }
 
-function validateSvgContent(inner, style, iconName, weight) {
-  if (style === 'duotone') {
+function validateSvgContent(inner, variant, iconName, weight) {
+  if (variant === 'duotone') {
     if (!inner.includes(ACCENT_FILL)) {
       throw new Error(
-        `${iconName} (${style}-${weight}): duotone variant missing ${ACCENT_FILL}`
+        `${iconName} (${variant}-${weight}): duotone variant missing ${ACCENT_FILL}`
       );
     }
   }
 
   if (!inner.includes('currentColor')) {
     throw new Error(
-      `${iconName} (${style}-${weight}): missing currentColor fill`
+      `${iconName} (${variant}-${weight}): missing currentColor fill`
     );
   }
 }
 
-async function readSvgVariant(iconName, style, weight, used) {
-  const filePath = join(DIST, 'uiuxicons', `${style}-${weight}`, `${iconName}.svg`);
+async function readSvgVariant(iconName, variant, weight, used) {
+  const filePath = join(DIST, 'uiuxicons', `${variant}-${weight}`, `${iconName}.svg`);
   if (!existsSync(filePath)) {
     throw new Error(`Missing SVG: ${filePath}`);
   }
   const svg = await readFile(filePath, 'utf8');
-  const label = `${style}-${weight}/${iconName}.svg`;
+  const label = `${variant}-${weight}/${iconName}.svg`;
   assertSvgSafe(svg, label);
   const inner = extractInnerSvg(svg);
   assertAllowedSvgElements(inner, label);
-  validateSvgContent(inner, style, iconName, weight);
+  validateSvgContent(inner, variant, iconName, weight);
   return convertToNativeJsx(inner, label, used);
 }
 
@@ -137,14 +137,14 @@ async function generateIconFile(iconName) {
   const used = new Set();
 
   let variantEntries = '';
-  for (const style of STYLES) {
+  for (const variant of VARIANTS) {
     let weightEntries = '';
     for (const weight of WEIGHTS) {
-      const jsx = await readSvgVariant(iconName, style, weight, used);
+      const jsx = await readSvgVariant(iconName, variant, weight, used);
       const param = jsx.includes('{accent}') ? 'accent' : '';
       weightEntries += `      ${weight}: (${param}) => <>${jsx}</>,\n`;
     }
-    variantEntries += `    ${style}: {\n${weightEntries}    },\n`;
+    variantEntries += `    ${variant}: {\n${weightEntries}    },\n`;
   }
 
   const content = `// Auto-generated - DO NOT EDIT

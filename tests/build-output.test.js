@@ -4,12 +4,14 @@ import { readFile, readdir } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { findUnsafeContent, findDisallowedElements } from '../scripts/svg-safety.js';
+import { VARIANTS, WEIGHTS } from '../scripts/optimize.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const DIST = join(ROOT, 'dist');
 
 const hasDist = existsSync(DIST);
+const COMBINATIONS = VARIANTS.flatMap((variant) => WEIGHTS.map((weight) => `${variant}-${weight}`));
 
 describe.skipIf(!hasDist)('build output', () => {
   it('dist/uiuxicons.json exists and has icons', async () => {
@@ -18,23 +20,18 @@ describe.skipIf(!hasDist)('build output', () => {
     expect(Array.isArray(meta.icons)).toBe(true);
     expect(meta.icons.length).toBeGreaterThan(0);
     expect(meta.total).toBe(meta.icons.length);
-    expect(meta.styles).toEqual(['line', 'duotone', 'solid']);
-    expect(meta.weights).toEqual(['light', 'regular', 'bold']);
+    expect(meta.variants).toEqual(VARIANTS);
+    expect(meta.weights).toEqual(WEIGHTS);
+    expect(meta.styles).toBeUndefined();
+    expect(meta.icons.filter((icon) => 'variants' in icon)).toEqual([]);
   });
 
-  it('every icon has all 9 variants', async () => {
-    const meta = JSON.parse(await readFile(join(DIST, 'uiuxicons.json'), 'utf8'));
-    for (const icon of meta.icons) {
-      expect(icon.variants).toHaveLength(9);
-    }
-  });
-
-  it('every variant SVG file exists on disk', async () => {
+  it('every icon has a file for every variant and weight', async () => {
     const meta = JSON.parse(await readFile(join(DIST, 'uiuxicons.json'), 'utf8'));
     const missing = [];
     for (const icon of meta.icons) {
-      for (const variant of icon.variants) {
-        const svgPath = join(DIST, 'uiuxicons', variant, `${icon.name}.svg`);
+      for (const combination of COMBINATIONS) {
+        const svgPath = join(DIST, 'uiuxicons', combination, `${icon.name}.svg`);
         if (!existsSync(svgPath)) missing.push(svgPath);
       }
     }
@@ -62,7 +59,7 @@ describe.skipIf(!hasDist)('build output', () => {
       const svgPath = join(DIST, 'uiuxicons', 'duotone-regular', `${icon.name}.svg`);
       if (!existsSync(svgPath)) continue;
       const content = await readFile(svgPath, 'utf8');
-      if (!content.includes('var(--uiux-accent, currentColor)')) {
+      if (!content.includes('var(--uiux-color-icon-accent, currentColor)')) {
         failures.push(icon.name);
       }
     }
@@ -72,7 +69,31 @@ describe.skipIf(!hasDist)('build output', () => {
   it('font CSS exists and contains @font-face', async () => {
     const css = await readFile(join(DIST, 'font', 'uiuxicons.css'), 'utf8');
     expect(css).toContain('@font-face');
-    expect(css).toContain('.uiuxicon');
+    expect(css).toContain('.uiux-icon {');
+  });
+
+  it('font CSS has only the uiux-icon classes and the variant and weight attributes', async () => {
+    const css = await readFile(join(DIST, 'font', 'uiuxicons.css'), 'utf8');
+    const selectors = css.match(/^[^\s@/*}][^{]*(?= \{)/gm);
+    const allowed = /^\.uiux-icon(::before|\[data-uiux-(variant|weight)="[a-z]+"\]|\.uiux-icon-[a-z0-9-]+::before)?$/;
+    expect(selectors.filter((selector) => !allowed.test(selector))).toEqual([]);
+    for (const variant of VARIANTS) expect(css).toContain(`.uiux-icon[data-uiux-variant="${variant}"] {`);
+    for (const weight of WEIGHTS) expect(css).toContain(`.uiux-icon[data-uiux-weight="${weight}"] {`);
+    expect(css).not.toMatch(/\.uiuxicon\b|\.uiux-(line|duotone|solid|light|regular|bold)\b/);
+  });
+
+  it('font CSS gives the bare class the Line variant at regular weight', async () => {
+    const css = await readFile(join(DIST, 'font', 'uiuxicons.css'), 'utf8');
+    const base = css.match(/^\.uiux-icon \{\n([^}]*)\}/m)?.[1] ?? '';
+    expect(base).toContain('font-family: "UIUX Icons Line", monospace;');
+    expect(base).toContain('font-weight: 400;');
+  });
+
+  it('font CSS gives every icon a uiux-icon-{name} glyph class', async () => {
+    const css = await readFile(join(DIST, 'font', 'uiuxicons.css'), 'utf8');
+    const meta = JSON.parse(await readFile(join(DIST, 'uiuxicons.json'), 'utf8'));
+    const missing = meta.icons.filter((icon) => !css.includes(`.uiux-icon.uiux-icon-${icon.name}::before {`));
+    expect(missing.map((icon) => icon.name)).toEqual([]);
   });
 
   it('codepoints.json exists and has entries', async () => {
@@ -81,9 +102,9 @@ describe.skipIf(!hasDist)('build output', () => {
     expect(Object.keys(codepoints).length).toBeGreaterThan(0);
   });
 
-  it('font files exist for each style', async () => {
-    for (const style of ['line', 'duotone', 'solid']) {
-      const dir = join(DIST, 'font', style);
+  it('font files exist for each variant', async () => {
+    for (const variant of VARIANTS) {
+      const dir = join(DIST, 'font', variant);
       expect(existsSync(dir)).toBe(true);
       const files = await readdir(dir);
       const woff2 = files.filter(f => f.endsWith('.woff2'));
@@ -144,9 +165,9 @@ describe.skipIf(!hasDist)('build output', () => {
     expect(existsSync(coreDir)).toBe(true);
     const missing = [];
     for (const icon of meta.icons) {
-      for (const variant of icon.variants) {
-        const svgPath = join(coreDir, variant, `${icon.name}.svg`);
-        if (!existsSync(svgPath)) missing.push(`${variant}/${icon.name}.svg`);
+      for (const combination of COMBINATIONS) {
+        const svgPath = join(coreDir, combination, `${icon.name}.svg`);
+        if (!existsSync(svgPath)) missing.push(`${combination}/${icon.name}.svg`);
       }
     }
     expect(missing).toEqual([]);
@@ -154,8 +175,8 @@ describe.skipIf(!hasDist)('build output', () => {
 
   it('core package has font files, CSS, and codepoints', async () => {
     const fontDir = join(ROOT, 'packages', 'core', 'font');
-    for (const style of ['line', 'duotone', 'solid']) {
-      const files = await readdir(join(fontDir, style));
+    for (const variant of VARIANTS) {
+      const files = await readdir(join(fontDir, variant));
       expect(files.filter((f) => f.endsWith('.woff2')).length).toBeGreaterThan(0);
     }
     const css = await readFile(join(fontDir, 'uiuxicons.css'), 'utf8');

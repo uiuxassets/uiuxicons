@@ -5,7 +5,7 @@
 
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
-import { DIST, escapeHtmlAttr, escapeHtmlText } from '../common.js';
+import { CDN_RANGE, DIST, escapeHtmlAttr, escapeHtmlText } from '../common.js';
 import { layoutSitePage, sharedHeader } from '../templates.js';
 import { highlightDocCode, DOCS_HIGHLIGHT_CSS } from '../highlight.js';
 import { iconPageJsonLd } from '../seo.js';
@@ -37,10 +37,11 @@ function relatedIcons(icon, icons, count = 8) {
 }
 
 // Snippets are highlighted at build time with the same hljs setup the docs use.
-function iconSnippets(icon, pascalName, style, weight) {
+function iconSnippets(icon, pascalName, variant, weight) {
   // line-regular is the packages' default, so the component snippets omit props
-  const isDefault = style === 'line' && weight === 'regular';
-  const componentProps = isDefault ? '' : ` variant="${style}" weight="${weight}"`;
+  const isDefault = variant === 'line' && weight === 'regular';
+  const componentProps = isDefault ? '' : ` variant="${variant}" weight="${weight}"`;
+  const fontAttributes = isDefault ? '' : ` data-uiux-variant="${variant}" data-uiux-weight="${weight}"`;
   return [
     {
       id: 'react',
@@ -60,25 +61,25 @@ function iconSnippets(icon, pascalName, style, weight) {
     {
       id: 'font',
       label: 'Font',
-      code: highlightDocCode(`<span class="uiuxicon uiux-${style} uiux-${weight} uiux-${icon.name}" aria-hidden="true"></span>`, 'html'),
+      code: highlightDocCode(`<span class="uiux-icon uiux-icon-${icon.name}"${fontAttributes} aria-hidden="true"></span>`, 'html'),
     },
     {
       id: 'cdn',
       label: 'CDN',
-      code: highlightDocCode(`https://cdn.jsdelivr.net/npm/@uiuxicons/core@0/svg/${style}-${weight}/${icon.name}.svg`, ''),
+      code: highlightDocCode(`https://cdn.jsdelivr.net/npm/@uiuxicons/core@${CDN_RANGE}/svg/${variant}-${weight}/${icon.name}.svg`, ''),
     },
   ];
 }
 
-/** Pre-rendered snippet HTML for every style/weight combination, keyed by
- *  "{style}-{weight}" then snippet id, so the client can swap snippets when
+/** Pre-rendered snippet HTML for every variant/weight combination, keyed by
+ *  "{variant}-{weight}" then snippet id, so the client can swap snippets when
  *  the variant changes without shipping a highlighter. */
-function iconSnippetVariants(icon, pascalName, styles, weights) {
+function iconSnippetVariants(icon, pascalName, variants, weights) {
   const map = {};
-  for (const style of styles) {
+  for (const variant of variants) {
     for (const weight of weights) {
-      map[`${style}-${weight}`] = Object.fromEntries(
-        iconSnippets(icon, pascalName, style, weight).map((s) => [s.id, s.code])
+      map[`${variant}-${weight}`] = Object.fromEntries(
+        iconSnippets(icon, pascalName, variant, weight).map((s) => [s.id, s.code])
       );
     }
   }
@@ -133,10 +134,10 @@ export async function generateIconPages(meta, icons, shared) {
     const pascalName = name.split('-').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('');
     const title = `${display} Icon - UI/UX Icons`;
     const tagText = icon.tags.slice(0, 6).join(', ');
-    const description = `Free ${display} icon in 3 styles (line, duotone, solid) and 3 weights. Copy the SVG or use it via React, React Native, Vue, icon font, or CDN. Tags: ${tagText}. MIT licensed.`;
+    const description = `Free ${display} icon in 3 variants (line, duotone, solid) and 3 weights. Copy the SVG or use it via React, React Native, Vue, icon font, or CDN. Tags: ${tagText}. MIT licensed.`;
     const related = relatedIcons(icon, icons);
     const snippets = iconSnippets(icon, pascalName, 'line', 'regular');
-    const snippetVariants = iconSnippetVariants(icon, pascalName, meta.styles, meta.weights);
+    const snippetVariants = iconSnippetVariants(icon, pascalName, meta.variants, meta.weights);
     const defaultSvg = icon.svgs['line-regular'] || '';
     const categoryLabel = icon.category.charAt(0).toUpperCase() + icon.category.slice(1);
 
@@ -172,8 +173,8 @@ export async function generateIconPages(meta, icons, shared) {
         <p class="mt-1.5 text-sm text-fg-secondary">Category: <a href="/?category=${icon.category}" class="text-fg hover:underline">${escapeHtmlText(categoryLabel)}</a></p>
 
         <div class="mt-5 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-3 md:hidden">
-          <select id="style-select" aria-label="Style" class="toolbar-select h-10 min-w-0 w-full box-border text-sm leading-normal rounded-md bg-secondary border border-border hover:border-border-hover focus:border-border-hover text-fg focus:outline-none cursor-pointer">
-            ${meta.styles.map((s, i) => `<option value="${s}"${i === 0 ? ' selected' : ''}>${s.charAt(0).toUpperCase() + s.slice(1)}</option>`).join('\n            ')}
+          <select id="style-select" aria-label="Variant" class="toolbar-select h-10 min-w-0 w-full box-border text-sm leading-normal rounded-md bg-secondary border border-border hover:border-border-hover focus:border-border-hover text-fg focus:outline-none cursor-pointer">
+            ${meta.variants.map((s, i) => `<option value="${s}"${i === 0 ? ' selected' : ''}>${s.charAt(0).toUpperCase() + s.slice(1)}</option>`).join('\n            ')}
           </select>
           <select id="weight-select" aria-label="Weight" class="toolbar-select h-10 min-w-0 w-full box-border text-sm leading-normal rounded-md bg-secondary border border-border hover:border-border-hover focus:border-border-hover text-fg focus:outline-none cursor-pointer">
             ${meta.weights.map((w) => `<option value="${w}"${w === 'regular' ? ' selected' : ''}>${w.charAt(0).toUpperCase() + w.slice(1)}</option>`).join('\n            ')}
@@ -183,7 +184,7 @@ export async function generateIconPages(meta, icons, shared) {
 
         <div class="mt-5 hidden md:flex flex-wrap items-center gap-2">
           <div class="border border-border flex gap-1 bg-secondary p-0.75 rounded-md">
-            ${meta.styles.map((s, i) => `
+            ${meta.variants.map((s, i) => `
             <button type="button" data-style-btn="${s}" class="style-btn px-3 py-1.5 text-sm rounded-sm cursor-pointer ${i === 0 ? 'bg-active text-main hover:text-main' : 'text-fg-secondary hover:text-fg'}">${s.charAt(0).toUpperCase() + s.slice(1)}</button>`).join('')}
           </div>
           <div class="border border-border flex gap-1 bg-secondary p-0.75 rounded-md">

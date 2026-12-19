@@ -54,27 +54,27 @@ describe('transformToCurrentColor', () => {
     it('replaces accent color with CSS variable', () => {
       const input = '<svg><path fill="#8a38f5" fill-opacity="0.25" d="M0 0"/></svg>';
       const output = transformToCurrentColor(input, 'duotone');
-      expect(output).toContain('fill="var(--uiux-accent, currentColor)"');
+      expect(output).toContain('fill="var(--uiux-color-icon-accent, currentColor)"');
       expect(output).toContain('fill-opacity="0.25"');
     });
 
     it('handles reversed attribute order for accent', () => {
       const input = '<svg><path fill-opacity="0.25" fill="#8a38f5" d="M0 0"/></svg>';
       const output = transformToCurrentColor(input, 'duotone');
-      expect(output).toContain('fill="var(--uiux-accent, currentColor)"');
+      expect(output).toContain('fill="var(--uiux-color-icon-accent, currentColor)"');
     });
 
     it('is case-insensitive for accent hex', () => {
       const input = '<svg><path fill="#8A38F5" fill-opacity="0.25" d="M0 0"/></svg>';
       const output = transformToCurrentColor(input, 'duotone');
-      expect(output).toContain('fill="var(--uiux-accent, currentColor)"');
+      expect(output).toContain('fill="var(--uiux-color-icon-accent, currentColor)"');
     });
 
     it('also converts black fills to currentColor', () => {
       const input = '<svg><path fill="black" d="M0 0"/><path fill="#8a38f5" fill-opacity="0.25" d="M1 1"/></svg>';
       const output = transformToCurrentColor(input, 'duotone');
       expect(output).toContain('fill="currentColor"');
-      expect(output).toContain('fill="var(--uiux-accent, currentColor)"');
+      expect(output).toContain('fill="var(--uiux-color-icon-accent, currentColor)"');
     });
   });
 
@@ -82,7 +82,7 @@ describe('transformToCurrentColor', () => {
     it('does not convert accent color for line variant', () => {
       const input = '<svg><path fill="#8a38f5" fill-opacity="0.25" d="M0 0"/></svg>';
       const output = transformToCurrentColor(input, 'line');
-      expect(output).not.toContain('var(--uiux-accent');
+      expect(output).not.toContain('var(--uiux-color-icon-accent');
     });
   });
 });

@@ -6,10 +6,10 @@ import svgoConfig, { transformToCurrentColor } from '../svgo.config.js';
 import { assertSvgSafe, assertAllowedSvgElements } from './svg-safety.js';
 import { assertSafeIconName } from './icon-names.js';
 
-export const STYLES = ['line', 'duotone', 'solid'];
+export const VARIANTS = ['line', 'duotone', 'solid'];
 export const WEIGHTS = ['light', 'regular', 'bold'];
 
-async function optimizeSvg(inputPath, outputPath, style) {
+async function optimizeSvg(inputPath, outputPath, variant) {
   const content = await readFile(inputPath, 'utf8');
   // Fail closed on raw input before SVGO runs, then again on the final output.
   assertSvgSafe(content, inputPath);
@@ -19,7 +19,7 @@ async function optimizeSvg(inputPath, outputPath, style) {
     throw new Error(`SVGO produced empty output for ${inputPath}`);
   }
 
-  const transformed = transformToCurrentColor(result.data, style);
+  const transformed = transformToCurrentColor(result.data, variant);
   assertSvgSafe(transformed, outputPath);
   // The optimized output is inlined into the site HTML and bundled in the ZIP,
   // so enforce the same element allowlist the React/Vue codegen applies.
@@ -31,9 +31,9 @@ async function optimizeSvg(inputPath, outputPath, style) {
   return content.length - transformed.length;
 }
 
-async function processVariant(exportsDir, distDir, style, weight) {
-  const inputDir = join(exportsDir, style, weight);
-  const outputDir = join(distDir, 'uiuxicons', `${style}-${weight}`);
+async function processVariant(exportsDir, distDir, variant, weight) {
+  const inputDir = join(exportsDir, variant, weight);
+  const outputDir = join(distDir, 'uiuxicons', `${variant}-${weight}`);
   
   if (!existsSync(inputDir)) return { count: 0, saved: 0 };
   if (!existsSync(outputDir)) await mkdir(outputDir, { recursive: true });
@@ -44,7 +44,7 @@ async function processVariant(exportsDir, distDir, style, weight) {
   for (const file of files) {
     // Reject unsafe filenames before they reach any path/codegen/CSS.
     assertSafeIconName(file.replace(/\.svg$/, ''));
-    saved += await optimizeSvg(join(inputDir, file), join(outputDir, file), style);
+    saved += await optimizeSvg(join(inputDir, file), join(outputDir, file), variant);
   }
   
   return { count: files.length, saved };
@@ -54,13 +54,13 @@ export async function optimizeAll(exportsDir, distDir) {
   let totalSaved = 0;
   let totalIcons = 0;
   
-  for (const style of STYLES) {
+  for (const variant of VARIANTS) {
     for (const weight of WEIGHTS) {
-      const { count, saved } = await processVariant(exportsDir, distDir, style, weight);
+      const { count, saved } = await processVariant(exportsDir, distDir, variant, weight);
       if (count > 0) {
         totalSaved += saved;
         totalIcons = Math.max(totalIcons, count);
-        console.log(`  ${style}-${weight}: ${count} icons`);
+        console.log(`  ${variant}-${weight}: ${count} icons`);
       }
     }
   }

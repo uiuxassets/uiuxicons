@@ -159,7 +159,7 @@ export async function writeLlmsTxt(meta) {
   const header = [
     '# UI/UX Icons',
     '',
-    `> ${meta.total} icons in 3 styles (Line, Duotone, Solid) and 3 weights (Light, Regular, Bold).`,
+    `> ${meta.total} icons in 3 variants (Line, Duotone, Solid) and 3 weights (Light, Regular, Bold).`,
     '> Every icon uses a 24x24 viewBox with currentColor.',
     '',
     '- Website: https://uiuxicons.com',

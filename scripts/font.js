@@ -3,7 +3,7 @@ import { readdir, readFile, mkdir, writeFile } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { generateFonts, FontAssetType } from 'fantasticon';
-import { STYLES, WEIGHTS } from './optimize.js';
+import { VARIANTS, WEIGHTS } from './optimize.js';
 import { generateFontCss } from './font-css.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -71,15 +71,15 @@ export async function generateIconFonts() {
 
   const codepoints = await buildCodepointMap(referenceDir);
 
-  for (const style of STYLES) {
+  for (const variant of VARIANTS) {
     for (const weight of WEIGHTS) {
-      const inputDir = join(DIST, 'uiuxicons', `${style}-${weight}`);
-      const outputDir = join(DIST, 'font', style);
+      const inputDir = join(DIST, 'uiuxicons', `${variant}-${weight}`);
+      const outputDir = join(DIST, 'font', variant);
 
       if (!existsSync(inputDir)) continue;
       if (!existsSync(outputDir)) await mkdir(outputDir, { recursive: true });
 
-      const fontName = `uiuxicons-${style}-${weight}`;
+      const fontName = `uiuxicons-${variant}-${weight}`;
 
       await generateFonts({
         inputDir,

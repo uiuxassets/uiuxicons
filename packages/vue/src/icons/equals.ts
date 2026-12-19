@@ -8,9 +8,9 @@ export const IconEquals = /*#__PURE__*/ createIcon("equals", {
       bold: `<path fill="currentColor" d="M5 10a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2Zm14 6H5a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2"/>`,
     },
     duotone: {
-      light: `<path fill="var(--uiux-accent, currentColor)" fill-opacity="0.25" d="M19 9v6H5V9Z"/><path fill="currentColor" d="M5 9.5a.5.5 0 0 1 0-1h14a.5.5 0 0 1 0 1Zm14 6H5a.5.5 0 0 1 0-1h14a.5.5 0 0 1 0 1"/>`,
-      regular: `<path fill="var(--uiux-accent, currentColor)" fill-opacity="0.25" d="M19 9v6H5V9Z"/><path fill="currentColor" d="M5 9.75a.75.75 0 0 1 0-1.5h14a.75.75 0 0 1 0 1.5Zm14 6H5a.75.75 0 0 1 0-1.5h14a.75.75 0 0 1 0 1.5"/>`,
-      bold: `<path fill="var(--uiux-accent, currentColor)" fill-opacity="0.25" d="M19 9v6H5V9Z"/><path fill="currentColor" d="M5 10a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2Zm14 6H5a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2"/>`,
+      light: `<path fill="var(--uiux-color-icon-accent, currentColor)" fill-opacity="0.25" d="M19 9v6H5V9Z"/><path fill="currentColor" d="M5 9.5a.5.5 0 0 1 0-1h14a.5.5 0 0 1 0 1Zm14 6H5a.5.5 0 0 1 0-1h14a.5.5 0 0 1 0 1"/>`,
+      regular: `<path fill="var(--uiux-color-icon-accent, currentColor)" fill-opacity="0.25" d="M19 9v6H5V9Z"/><path fill="currentColor" d="M5 9.75a.75.75 0 0 1 0-1.5h14a.75.75 0 0 1 0 1.5Zm14 6H5a.75.75 0 0 1 0-1.5h14a.75.75 0 0 1 0 1.5"/>`,
+      bold: `<path fill="var(--uiux-color-icon-accent, currentColor)" fill-opacity="0.25" d="M19 9v6H5V9Z"/><path fill="currentColor" d="M5 10a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2Zm14 6H5a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2"/>`,
     },
     solid: {
       light: `<path fill="currentColor" fill-rule="evenodd" d="M5 2.5h14A2.5 2.5 0 0 1 21.5 5v14a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 19V5A2.5 2.5 0 0 1 5 2.5m11.5 8a.5.5 0 0 0 0-1h-9a.5.5 0 0 0 0 1Zm0 4a.5.5 0 0 0 0-1h-9a.5.5 0 0 0 0 1Z" clip-rule="evenodd"/>`,

@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { STYLES, WEIGHTS } from './optimize.js';
+import { VARIANTS, WEIGHTS } from './optimize.js';
 import { assertSafeIconName } from './icon-names.js';
 import { assertSvgSafe, assertAllowedSvgElements } from './svg-safety.js';
 
@@ -77,33 +77,33 @@ function convertElementToJsx(html) {
   return jsx;
 }
 
-function validateSvgContent(inner, style, iconName, weight) {
-  if (style === 'duotone') {
-    if (!inner.includes('var(--uiux-accent, currentColor)')) {
+function validateSvgContent(inner, variant, iconName, weight) {
+  if (variant === 'duotone') {
+    if (!inner.includes('var(--uiux-color-icon-accent, currentColor)')) {
       throw new Error(
-        `${iconName} (${style}-${weight}): duotone variant missing var(--uiux-accent, currentColor)`
+        `${iconName} (${variant}-${weight}): duotone variant missing var(--uiux-color-icon-accent, currentColor)`
       );
     }
   }
 
   if (!inner.includes('currentColor')) {
     throw new Error(
-      `${iconName} (${style}-${weight}): missing currentColor fill`
+      `${iconName} (${variant}-${weight}): missing currentColor fill`
     );
   }
 }
 
-async function readSvgVariant(iconName, style, weight) {
-  const filePath = join(DIST, 'uiuxicons', `${style}-${weight}`, `${iconName}.svg`);
+async function readSvgVariant(iconName, variant, weight) {
+  const filePath = join(DIST, 'uiuxicons', `${variant}-${weight}`, `${iconName}.svg`);
   if (!existsSync(filePath)) {
     throw new Error(`Missing SVG: ${filePath}`);
   }
   const svg = await readFile(filePath, 'utf8');
-  const label = `${style}-${weight}/${iconName}.svg`;
+  const label = `${variant}-${weight}/${iconName}.svg`;
   assertSvgSafe(svg, label);
   const inner = extractInnerSvg(svg);
   assertAllowedSvgElements(inner, label);
-  validateSvgContent(inner, style, iconName, weight);
+  validateSvgContent(inner, variant, iconName, weight);
   return convertElementToJsx(inner);
 }
 
@@ -114,13 +114,13 @@ async function generateIconFile(iconName) {
   const componentName = `Icon${pascalName}`;
 
   let variantEntries = '';
-  for (const style of STYLES) {
+  for (const variant of VARIANTS) {
     let weightEntries = '';
     for (const weight of WEIGHTS) {
-      const jsx = await readSvgVariant(iconName, style, weight);
+      const jsx = await readSvgVariant(iconName, variant, weight);
       weightEntries += `      ${weight}: <>${jsx}</>,\n`;
     }
-    variantEntries += `    ${style}: {\n${weightEntries}    },\n`;
+    variantEntries += `    ${variant}: {\n${weightEntries}    },\n`;
   }
 
   const content = `// Auto-generated - DO NOT EDIT

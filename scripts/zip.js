@@ -3,7 +3,7 @@ import { mkdir } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { ZipArchive } from 'archiver';
-import { STYLES, WEIGHTS } from './optimize.js';
+import { VARIANTS, WEIGHTS } from './optimize.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..');
@@ -45,18 +45,18 @@ export async function createDownloads(distDir) {
       archive.file(codepointsJson, { name: 'font/codepoints.json' });
     }
 
-    for (const style of STYLES) {
+    for (const variant of VARIANTS) {
       for (const weight of WEIGHTS) {
-        const svgDir = join(distDir, 'uiuxicons', `${style}-${weight}`);
+        const svgDir = join(distDir, 'uiuxicons', `${variant}-${weight}`);
         if (existsSync(svgDir)) {
-          archive.directory(svgDir, `svg/${style}/${weight}`);
+          archive.directory(svgDir, `svg/${variant}/${weight}`);
         }
 
-        const fontDir = join(distDir, 'font', style);
+        const fontDir = join(distDir, 'font', variant);
         for (const ext of ['woff2', 'ttf']) {
           const fontFile = join(fontDir, `${weight}.${ext}`);
           if (existsSync(fontFile)) {
-            archive.file(fontFile, { name: `font/${style}/${weight}.${ext}` });
+            archive.file(fontFile, { name: `font/${variant}/${weight}.${ext}` });
           }
         }
       }

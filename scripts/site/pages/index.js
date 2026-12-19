@@ -22,7 +22,7 @@ export async function generateIndex(meta, icons, shared, bundleUrls = {}) {
   const { themeIcons, logoIcon, downloadIcon, menuIcon, listIcon, resetIcon } = shared;
 
   const indexTitle = 'UI/UX Icons - Free Icon Library';
-  const indexDescription = `A clean, consistent icon library for modern interfaces. ${meta.total} icons in 3 styles and 3 weights. Free and open source.`;
+  const indexDescription = `A clean, consistent icon library for modern interfaces. ${meta.total} icons in 3 variants and 3 weights. Free and open source.`;
 
   const origin = getSiteOrigin();
   const websiteJsonLd = JSON.stringify({
@@ -73,10 +73,10 @@ export async function generateIndex(meta, icons, shared, bundleUrls = {}) {
       <div class="grid grid-cols-2 gap-3 w-full md:hidden">
         <select
           id="style-select"
-          aria-label="Style"
+          aria-label="Variant"
           class="toolbar-select h-10 min-w-0 w-full box-border text-sm leading-normal rounded-md bg-secondary border border-border hover:border-border-hover focus:border-border-hover text-fg focus:outline-none cursor-pointer"
         >
-          ${meta.styles.map((s, i) => `
+          ${meta.variants.map((s, i) => `
           <option value="${s}"${i === 0 ? ' selected' : ''}>${s.charAt(0).toUpperCase() + s.slice(1)}</option>
           `).join('')}
         </select>
@@ -92,7 +92,7 @@ export async function generateIndex(meta, icons, shared, bundleUrls = {}) {
       </div>
       
       <div class="border border-border hidden md:flex gap-1 bg-secondary p-0.75 rounded-md">
-        ${meta.styles.map((s, i) => `
+        ${meta.variants.map((s, i) => `
           <button 
             data-style-btn="${s}" 
             type="button"

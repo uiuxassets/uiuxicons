@@ -4,9 +4,10 @@
  */
 
 import { readFile } from 'fs/promises';
-import { existsSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { cdnRange } from '../cdn-pins.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -14,6 +15,9 @@ export const ROOT = join(__dirname, '..', '..');
 export const DIST = join(ROOT, 'dist');
 export const DOCS_DIR = join(ROOT, 'docs');
 export const DOC_FILE_RE = /^(\d{2})-(.+)\.md$/;
+
+/** The package's CDN range, its minor, as the docs pin it (scripts/cdn-pins.js). */
+export const CDN_RANGE = cdnRange(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version);
 
 export function getSiteOrigin() {
   const raw = (process.env.SITE_URL || 'https://uiuxicons.com').replace(/\/$/, '');
@@ -67,8 +71,8 @@ export function parseDocFrontmatter(raw) {
   return { meta, body };
 }
 
-export async function loadSvg(style, weight, name) {
-  const path = join(DIST, 'uiuxicons', `${style}-${weight}`, `${name}.svg`);
+export async function loadSvg(variant, weight, name) {
+  const path = join(DIST, 'uiuxicons', `${variant}-${weight}`, `${name}.svg`);
   if (!existsSync(path)) return null;
   return await readFile(path, 'utf8');
 }
