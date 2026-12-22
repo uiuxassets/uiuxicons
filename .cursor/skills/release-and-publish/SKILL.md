@@ -95,4 +95,11 @@ npm view @uiuxicons/react-native version
 npm view @uiuxicons/vue version
 ```
 
-All four should report the new version.
+All four should report the new version. npm can take up to six minutes to list it after the
+workflow has finished.
+
+## After a release
+
+If icons were added or changed, remind the user that the UI/UX Icons Figma plugin carries one pinned
+`@uiuxicons/core` version. It has to be updated to this release before the Figma library can get the
+icons. A release can be skipped, since the plugin catches up in one run.
