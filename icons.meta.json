@@ -3,6 +3,19 @@
   "description": "Custom metadata for UI/UX Icons. Add categories and tags for each icon here.",
   "icons": [
     {
+      "name": "accessibility",
+      "category": "settings",
+      "tags": [
+        "accessibility",
+        "a11y",
+        "inclusive",
+        "disability",
+        "universal",
+        "person",
+        "settings"
+      ]
+    },
+    {
       "name": "address-book",
       "category": "users",
       "tags": [
@@ -1004,6 +1017,37 @@
       ]
     },
     {
+      "name": "bandage",
+      "category": "general",
+      "tags": [
+        "bandage",
+        "plaster",
+        "wound",
+        "heal",
+        "first-aid",
+        "medical",
+        "health",
+        "patch"
+      ]
+    },
+    {
+      "name": "bandage-crossed",
+      "category": "general",
+      "tags": [
+        "bandage",
+        "crossed",
+        "plaster",
+        "wound",
+        "heal",
+        "first-aid",
+        "medical",
+        "health",
+        "patch",
+        "x",
+        "cross"
+      ]
+    },
+    {
       "name": "bank",
       "category": "buildings",
       "tags": [
@@ -1165,6 +1209,37 @@
         "error",
         "attention",
         "exclamation"
+      ]
+    },
+    {
+      "name": "bed",
+      "category": "general",
+      "tags": [
+        "bed",
+        "sleep",
+        "bedroom",
+        "hotel",
+        "rest",
+        "accommodation",
+        "furniture"
+      ]
+    },
+    {
+      "name": "bed-double",
+      "category": "general",
+      "tags": [
+        "bed",
+        "double",
+        "sleep",
+        "bedroom",
+        "hotel",
+        "rest",
+        "accommodation",
+        "furniture",
+        "queen",
+        "king",
+        "couple",
+        "two"
       ]
     },
     {
@@ -1346,6 +1421,20 @@
         "connection",
         "pairing",
         "device"
+      ]
+    },
+    {
+      "name": "bluetooth-off",
+      "category": "connectivity",
+      "tags": [
+        "bluetooth",
+        "off",
+        "wireless",
+        "connection",
+        "pairing",
+        "device",
+        "disabled",
+        "slash"
       ]
     },
     {
@@ -1591,6 +1680,18 @@
       ]
     },
     {
+      "name": "broom",
+      "category": "actions",
+      "tags": [
+        "broom",
+        "clean",
+        "sweep",
+        "clear",
+        "tidy",
+        "cleanup"
+      ]
+    },
+    {
       "name": "brush",
       "category": "images",
       "tags": [
@@ -1649,6 +1750,36 @@
         "public-transport",
         "travel",
         "transport"
+      ]
+    },
+    {
+      "name": "cake",
+      "category": "general",
+      "tags": [
+        "cake",
+        "birthday",
+        "dessert",
+        "party",
+        "celebration",
+        "bakery",
+        "food"
+      ]
+    },
+    {
+      "name": "cake-slice",
+      "category": "general",
+      "tags": [
+        "cake",
+        "slice",
+        "birthday",
+        "dessert",
+        "party",
+        "celebration",
+        "bakery",
+        "food",
+        "piece",
+        "pastry",
+        "pie"
       ]
     },
     {
@@ -2145,6 +2276,26 @@
       ]
     },
     {
+      "name": "chat-check",
+      "category": "communication",
+      "tags": [
+        "chat",
+        "check",
+        "message",
+        "conversation",
+        "talk",
+        "comment",
+        "bubble",
+        "speech",
+        "tick",
+        "done",
+        "complete",
+        "success",
+        "ok",
+        "yes"
+      ]
+    },
+    {
       "name": "chat-dots",
       "category": "communication",
       "tags": [
@@ -2156,6 +2307,24 @@
         "comment",
         "bubble",
         "speech"
+      ]
+    },
+    {
+      "name": "chat-plus",
+      "category": "communication",
+      "tags": [
+        "chat",
+        "plus",
+        "message",
+        "conversation",
+        "talk",
+        "comment",
+        "bubble",
+        "speech",
+        "add",
+        "new",
+        "create",
+        "more"
       ]
     },
     {
@@ -2353,6 +2522,23 @@
         "expand",
         "collapse",
         "caret"
+      ]
+    },
+    {
+      "name": "chevron-left-right",
+      "category": "arrows",
+      "tags": [
+        "chevron",
+        "left",
+        "right",
+        "arrow",
+        "expand",
+        "collapse",
+        "caret",
+        "resize",
+        "horizontal",
+        "slider",
+        "compare"
       ]
     },
     {
@@ -2971,6 +3157,24 @@
       ]
     },
     {
+      "name": "cloud-x",
+      "category": "connectivity",
+      "tags": [
+        "cloud",
+        "x",
+        "storage",
+        "sync",
+        "online",
+        "server",
+        "close",
+        "cancel",
+        "remove",
+        "delete",
+        "clear",
+        "no"
+      ]
+    },
+    {
       "name": "code",
       "category": "development",
       "tags": [
@@ -3107,6 +3311,19 @@
       ]
     },
     {
+      "name": "component",
+      "category": "layout",
+      "tags": [
+        "component",
+        "components",
+        "design-system",
+        "reusable",
+        "block",
+        "figma",
+        "module"
+      ]
+    },
+    {
       "name": "confetti",
       "category": "general",
       "tags": [
@@ -3167,6 +3384,18 @@
         "success",
         "ok",
         "yes"
+      ]
+    },
+    {
+      "name": "corner-radius",
+      "category": "layout",
+      "tags": [
+        "corner",
+        "radius",
+        "rounded",
+        "border-radius",
+        "corners",
+        "round"
       ]
     },
     {
@@ -3663,6 +3892,19 @@
       ]
     },
     {
+      "name": "dumbbell",
+      "category": "general",
+      "tags": [
+        "dumbbell",
+        "fitness",
+        "gym",
+        "workout",
+        "exercise",
+        "weights",
+        "training"
+      ]
+    },
+    {
       "name": "eject",
       "category": "media",
       "tags": [
@@ -3759,6 +4001,28 @@
         "new",
         "create",
         "more"
+      ]
+    },
+    {
+      "name": "envelope-x",
+      "category": "communication",
+      "tags": [
+        "envelope",
+        "x",
+        "mail",
+        "email",
+        "message",
+        "letter",
+        "contact",
+        "close",
+        "cancel",
+        "remove",
+        "delete",
+        "clear",
+        "no",
+        "bounced",
+        "undelivered",
+        "failed"
       ]
     },
     {
@@ -4185,6 +4449,21 @@
       ]
     },
     {
+      "name": "filter-plus",
+      "category": "search",
+      "tags": [
+        "filter",
+        "plus",
+        "funnel",
+        "sort",
+        "refine",
+        "add",
+        "new",
+        "create",
+        "more"
+      ]
+    },
+    {
       "name": "filter-x",
       "category": "search",
       "tags": [
@@ -4211,6 +4490,19 @@
         "touch-id",
         "authentication",
         "scan"
+      ]
+    },
+    {
+      "name": "firewall",
+      "category": "security",
+      "tags": [
+        "firewall",
+        "security",
+        "protection",
+        "network",
+        "shield",
+        "wall",
+        "bricks"
       ]
     },
     {
@@ -4455,6 +4747,19 @@
       ]
     },
     {
+      "name": "fuel",
+      "category": "location",
+      "tags": [
+        "fuel",
+        "gas",
+        "petrol",
+        "station",
+        "pump",
+        "gasoline",
+        "car"
+      ]
+    },
+    {
       "name": "fullscreen",
       "category": "system",
       "tags": [
@@ -4518,6 +4823,20 @@
         "performance",
         "speed",
         "level"
+      ]
+    },
+    {
+      "name": "gavel",
+      "category": "general",
+      "tags": [
+        "gavel",
+        "law",
+        "legal",
+        "judge",
+        "court",
+        "auction",
+        "justice",
+        "bid"
       ]
     },
     {
@@ -4980,6 +5299,23 @@
       ]
     },
     {
+      "name": "house-plus",
+      "category": "buildings",
+      "tags": [
+        "house",
+        "plus",
+        "home",
+        "building",
+        "residence",
+        "add",
+        "new",
+        "create",
+        "more",
+        "add-property",
+        "listing"
+      ]
+    },
+    {
       "name": "id-card",
       "category": "users",
       "tags": [
@@ -5267,6 +5603,19 @@
       ]
     },
     {
+      "name": "letter-spacing",
+      "category": "text",
+      "tags": [
+        "letter",
+        "spacing",
+        "tracking",
+        "kerning",
+        "typography",
+        "font",
+        "text"
+      ]
+    },
+    {
       "name": "life-buoy",
       "category": "general",
       "tags": [
@@ -5320,6 +5669,19 @@
         "fast",
         "disabled",
         "slash"
+      ]
+    },
+    {
+      "name": "line-height",
+      "category": "text",
+      "tags": [
+        "line",
+        "height",
+        "leading",
+        "typography",
+        "font",
+        "text",
+        "spacing"
       ]
     },
     {
@@ -5491,6 +5853,19 @@
       ]
     },
     {
+      "name": "luggage",
+      "category": "location",
+      "tags": [
+        "luggage",
+        "suitcase",
+        "travel",
+        "baggage",
+        "trip",
+        "bag",
+        "airport"
+      ]
+    },
+    {
       "name": "magic-wand",
       "category": "general",
       "tags": [
@@ -5502,6 +5877,18 @@
         "generate",
         "sparkle",
         "spell"
+      ]
+    },
+    {
+      "name": "magnet",
+      "category": "layout",
+      "tags": [
+        "magnet",
+        "snap",
+        "snapping",
+        "attract",
+        "magnetic",
+        "align"
       ]
     },
     {
@@ -5664,6 +6051,19 @@
         "promote",
         "loudspeaker",
         "campaign"
+      ]
+    },
+    {
+      "name": "memory",
+      "category": "system",
+      "tags": [
+        "memory",
+        "ram",
+        "chip",
+        "hardware",
+        "storage",
+        "computer",
+        "module"
       ]
     },
     {
@@ -5856,6 +6256,32 @@
         "connection",
         "lan",
         "graph"
+      ]
+    },
+    {
+      "name": "newspaper",
+      "category": "communication",
+      "tags": [
+        "newspaper",
+        "news",
+        "press",
+        "article",
+        "media",
+        "publication",
+        "blog"
+      ]
+    },
+    {
+      "name": "note",
+      "category": "files",
+      "tags": [
+        "note",
+        "sticky-note",
+        "memo",
+        "paper",
+        "notes",
+        "reminder",
+        "post-it"
       ]
     },
     {
@@ -6141,6 +6567,20 @@
       ]
     },
     {
+      "name": "passkey",
+      "category": "security",
+      "tags": [
+        "passkey",
+        "login",
+        "sign-in",
+        "authentication",
+        "passwordless",
+        "credential",
+        "biometric",
+        "key"
+      ]
+    },
+    {
       "name": "password",
       "category": "security",
       "tags": [
@@ -6179,6 +6619,19 @@
         "player",
         "round",
         "ring"
+      ]
+    },
+    {
+      "name": "paw",
+      "category": "general",
+      "tags": [
+        "paw",
+        "pet",
+        "animal",
+        "dog",
+        "cat",
+        "veterinary",
+        "print"
       ]
     },
     {
@@ -6245,6 +6698,19 @@
         "sale",
         "rate",
         "ratio"
+      ]
+    },
+    {
+      "name": "person-walking",
+      "category": "location",
+      "tags": [
+        "person",
+        "walking",
+        "walk",
+        "pedestrian",
+        "steps",
+        "directions",
+        "walking-route"
       ]
     },
     {
@@ -6323,6 +6789,24 @@
         "hang-up",
         "end-call",
         "mute"
+      ]
+    },
+    {
+      "name": "phone-plus",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "plus",
+        "call",
+        "telephone",
+        "contact",
+        "handset",
+        "dial",
+        "add",
+        "new",
+        "create",
+        "more",
+        "add-call"
       ]
     },
     {
@@ -6722,6 +7206,23 @@
       ]
     },
     {
+      "name": "receipt-plus",
+      "category": "commerce",
+      "tags": [
+        "receipt",
+        "plus",
+        "invoice",
+        "bill",
+        "order",
+        "transaction",
+        "purchase",
+        "add",
+        "new",
+        "create",
+        "more"
+      ]
+    },
+    {
       "name": "receipt-x",
       "category": "commerce",
       "tags": [
@@ -7040,6 +7541,19 @@
       ]
     },
     {
+      "name": "scooter",
+      "category": "location",
+      "tags": [
+        "scooter",
+        "moped",
+        "vespa",
+        "delivery",
+        "vehicle",
+        "ride",
+        "transport"
+      ]
+    },
+    {
       "name": "screwdriver",
       "category": "settings",
       "tags": [
@@ -7330,6 +7844,19 @@
       ]
     },
     {
+      "name": "shirt",
+      "category": "commerce",
+      "tags": [
+        "shirt",
+        "clothing",
+        "clothes",
+        "apparel",
+        "t-shirt",
+        "fashion",
+        "wear"
+      ]
+    },
+    {
       "name": "shuffle",
       "category": "media",
       "tags": [
@@ -7360,6 +7887,19 @@
         "drawer",
         "layout",
         "navigation"
+      ]
+    },
+    {
+      "name": "sigma",
+      "category": "text",
+      "tags": [
+        "sigma",
+        "sum",
+        "total",
+        "math",
+        "formula",
+        "summation",
+        "function"
       ]
     },
     {
@@ -7936,6 +8476,19 @@
       ]
     },
     {
+      "name": "syringe",
+      "category": "general",
+      "tags": [
+        "syringe",
+        "vaccine",
+        "injection",
+        "needle",
+        "medical",
+        "health",
+        "shot"
+      ]
+    },
+    {
       "name": "table",
       "category": "layout",
       "tags": [
@@ -7999,6 +8552,40 @@
       ]
     },
     {
+      "name": "tag-plus",
+      "category": "commerce",
+      "tags": [
+        "tag",
+        "plus",
+        "label",
+        "price",
+        "category",
+        "badge",
+        "add",
+        "new",
+        "create",
+        "more"
+      ]
+    },
+    {
+      "name": "tag-x",
+      "category": "commerce",
+      "tags": [
+        "tag",
+        "x",
+        "label",
+        "price",
+        "category",
+        "badge",
+        "close",
+        "cancel",
+        "remove",
+        "delete",
+        "clear",
+        "no"
+      ]
+    },
+    {
       "name": "target",
       "category": "general",
       "tags": [
@@ -8008,6 +8595,19 @@
         "bullseye",
         "focus",
         "objective"
+      ]
+    },
+    {
+      "name": "telescope",
+      "category": "education",
+      "tags": [
+        "telescope",
+        "astronomy",
+        "space",
+        "stars",
+        "observe",
+        "explore",
+        "science"
       ]
     },
     {
@@ -8114,6 +8714,21 @@
         "content",
         "strong",
         "weight",
+        "format"
+      ]
+    },
+    {
+      "name": "text-color",
+      "category": "text",
+      "tags": [
+        "text",
+        "color",
+        "type",
+        "font",
+        "typography",
+        "content",
+        "font-color",
+        "foreground",
         "format"
       ]
     },
@@ -8485,6 +9100,20 @@
       ]
     },
     {
+      "name": "traffic-cone",
+      "category": "status",
+      "tags": [
+        "traffic",
+        "cone",
+        "construction",
+        "maintenance",
+        "work-in-progress",
+        "roadwork",
+        "under-construction",
+        "warning"
+      ]
+    },
+    {
       "name": "train",
       "category": "location",
       "tags": [
@@ -8555,6 +9184,19 @@
         "export",
         "send",
         "share"
+      ]
+    },
+    {
+      "name": "tree",
+      "category": "general",
+      "tags": [
+        "tree",
+        "nature",
+        "forest",
+        "plant",
+        "park",
+        "environment",
+        "wood"
       ]
     },
     {
@@ -9128,6 +9770,19 @@
         "time",
         "clock",
         "device"
+      ]
+    },
+    {
+      "name": "waveform",
+      "category": "media",
+      "tags": [
+        "waveform",
+        "audio",
+        "sound",
+        "voice",
+        "recording",
+        "wave",
+        "soundwave"
       ]
     },
     {
