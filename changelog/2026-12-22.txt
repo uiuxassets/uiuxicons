@@ -1,1 +1,2 @@
 Added 45 icons, including accessibility, passkey, firewall, bed, cake, newspaper, person-walking, scooter, luggage, magnet, traffic-cone, letter-spacing, line-height, and text-color. Refined a few existing ones: the duotone graduation-cap now accents only the top of the cap, and the solid folder-open, ellipsis-horizontal, ellipsis-vertical, and book-open-text have small corrections in regular and light.
+Released v0.9.1: @uiuxicons/core, @uiuxicons/react, @uiuxicons/react-native, and @uiuxicons/vue at 0.9.1, 712 icons.
