@@ -55,7 +55,7 @@ CI ([`ci.yml`](.github/workflows/ci.yml)) also runs on every push and PR to `mai
 
 ```mermaid
 flowchart TD
-  release["npm run release -- patch|minor|major"] --> tag["release.js: test, bump versions, changelog, commit, create tag (no push)"]
+  release["npm run release -- patch|minor|major"] --> tag["release.js: build, test, bump versions, changelog, rebuild, test, commit, create tag (no push)"]
   tag --> push["git push origin main vX.Y.Z"]
   push --> mainRef["main updated"]
   push --> tagRef["vX.Y.Z tag pushed"]
@@ -78,7 +78,7 @@ For changes that affect only the site, docs, or icons-without-a-release:
 A full release updates the repo, the site, and the npm packages in one go:
 
 ```bash
-npm run release -- patch|minor|major   # bumps the 3 package versions in lockstep, runs tests, writes a changelog entry, commits, and tags
+npm run release -- patch|minor|major   # bumps all package versions in lockstep, writes a changelog entry, rebuilds, tests, commits, and tags
 git push origin main vX.Y.Z            # pushes BOTH refs: main (-> CI + site deploy) and the tag (-> npm publish)
 ```
 

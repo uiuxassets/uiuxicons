@@ -67,10 +67,10 @@ during the icon build-out phase:
 
 ### What `npm run release` does
 
-- Runs a full `npm run build` and aborts if the build changed tracked files (stale codegen guard).
+- Runs a full `npm run build` and aborts if the build changed tracked files (stale codegen guard), then runs `npm test`.
 - Bumps the version in `package.json`, `packages/core/package.json`, `packages/react/package.json`, `packages/vue/package.json`, and `packages/react-native/package.json` in lockstep, then syncs `package-lock.json` (`npm install --package-lock-only`).
-- Runs `npm test`.
 - Writes/appends a changelog entry to `changelog/<YYYY-MM-DD>.txt`, format: `Released vX.Y.Z: @uiuxicons/core, @uiuxicons/react, @uiuxicons/react-native, and @uiuxicons/vue at X.Y.Z, <N> icons.`
+- Builds and tests again at the new version, so the local `dist/` carries it too. If this fails, nothing is committed or tagged, but the version files and changelog are changed: undo them before trying again.
 - Commits `Release vX.Y.Z` and creates the `vX.Y.Z` tag.
 - Does NOT push (pushing the tag is the deliberate publish trigger).
 

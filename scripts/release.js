@@ -2,8 +2,8 @@
 
 /**
  * Release helper: bumps the root and all package versions in lockstep, pins
- * the docs' CDN URLs to the new minor, records a changelog entry, commits,
- * and creates the version tag.
+ * the docs' CDN URLs to the new minor, records a changelog entry, rebuilds at
+ * the new version, commits, and creates the version tag.
  *
  * Usage: npm run release -- patch|minor|major
  *
@@ -116,6 +116,20 @@ async function release() {
     await appendFile(entryFile, line);
   } else {
     await writeFile(entryFile, line);
+  }
+
+  // The first build ran at the old version, which the bundles and font CSS carry
+  // in their license headers. Nothing is committed or tagged until this passes.
+  console.log(`  Building and testing ${tag}...`);
+  try {
+    execSync('npm run build', { cwd: ROOT, stdio: 'inherit' });
+    execSync('npm test', { cwd: ROOT, stdio: 'inherit' });
+  } catch (err) {
+    console.error(
+      `\n${tag} is not committed or tagged, but the version files and changelog are changed.\n` +
+        'See them with `git status`, and undo them before running the release again.'
+    );
+    throw err;
   }
 
   runFile('git', ['add', '-A'], { stdio: 'inherit' });
