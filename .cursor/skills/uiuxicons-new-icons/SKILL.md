@@ -1,9 +1,10 @@
 ---
-name: new-icons
+name: uiuxicons-new-icons
 description: >-
-  Validates names, categorizes, and tags newly added uiuxicons and verifies them
-  locally without publishing. Use when the user runs /new-icons or asks to check
-  icon names, categorize, tag, or prepare new icons for review (but not release/publish).
+  Validates names, categorizes, and tags icons newly exported into UI/UX Icons, the
+  uiuxicons repo, and verifies the build locally without publishing. Use when the
+  user runs /uiuxicons-new-icons or asks to check icon names, categorize, tag, or
+  prepare new icons there (but not release/publish).
 disable-model-invocation: true
 ---
 
@@ -13,7 +14,7 @@ Prepares newly added icons for review: checks names, assigns categories and sear
 tags, then verifies the build locally.
 
 **This skill stops before publishing.** It never commits, tags, releases, or pushes.
-When the user is ready to ship, hand off to the `release-and-publish` skill.
+When the user is ready to ship, hand off to the `uiuxicons-release` skill.
 
 ## Workflow
 
@@ -152,7 +153,7 @@ Typecheck plus integrity checks. Passes only after the build.
 
 List the new icons with their final name, category, and tags; note any naming
 issues flagged (awaiting a rename + re-export from the generator) or new category applied;
-and confirm the build and tests passed. Hand off to `release-and-publish` only
+and confirm the build and tests passed. Hand off to `uiuxicons-release` only
 when the user is ready.
 
 ## Gotchas
@@ -170,6 +171,6 @@ when the user is ready.
   and are re-exported, so all 9 variants stay consistent.
 - `dist/` is generated and gitignored - never stage or commit it.
 - Do NOT run `npm run release`, create tags, commit, or push. The tag is the
-  deliberate publish trigger, handled by `release-and-publish`.
+  deliberate publish trigger, handled by `uiuxicons-release`.
 - Ignore the `npm warn Unknown env config "devdir"` line in command output; it is
   sandbox env noise, not a repo issue.

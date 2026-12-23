@@ -1,13 +1,15 @@
 ---
-name: release-and-publish
+name: uiuxicons-release
 description: >-
-  Ships changes for the uiuxicons repo by routing between a site-only commit and
-  a full versioned npm release. Use when the user wants to commit, push, deploy
-  the site, cut a new version, publish to npm, release packages, or has added or
-  changed icons.
+  Releases UI/UX Icons, the uiuxicons repo: either a site-only push to
+  uiuxicons.com or a full versioned npm release of the @uiuxicons packages. Use
+  when the user wants to commit, push, deploy, version, release or publish
+  uiuxicons, or to ship icons already exported into it. A plain "push" or
+  "release" about UI/UX Engine, UI/UX Engine Pro or the UI/UX Icons Generator is
+  not for this skill.
 ---
 
-# Release & Publish
+# Release UI/UX Icons
 
 Two ways to ship changes in this repo, driven by two independent triggers:
 
